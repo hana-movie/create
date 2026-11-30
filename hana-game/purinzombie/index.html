@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>プリンで ゾンビ プリンセス v0.6</title>
+<title>プリンで ゾンビ プリンセス v0.7</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#2b2140;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;touch-action:none}
@@ -878,11 +878,11 @@ function startBed() {
   const prev = totalFriends;
   scene = 'bed'; totalFriends += tonight; nights++; LS.set('friends', totalFriends); LS.set('nights', nights); layout();
   lightsOff = false; offT = 0; bedT0 = now; parts = []; floaters = []; ghosts = []; stars = []; P.act = null;
-  const n = Math.min(totalFriends, hasGoal('bigbed') ? 20 : 14); sleepers = [];
+  const n = Math.min(totalFriends, L.land ? (hasGoal('bigbed') ? 20 : 14) : (hasGoal('bigbed') ? 12 : 10)); sleepers = [];
   const rowCap = Math.max(2, Math.floor((L.bedW - 90) / 58) & ~1);
   for (let i = 0; i < n; i++) {
     if (i < rowCap) { const side = i % 2 ? 1 : -1, k = i >> 1; sleepers.push({ x: LW / 2 + side * (68 + k * 56), y: L.bedTop - 14, r: 22, col: PASTEL[i % 6], fl: false, ph: rnd(0, TAU), tuck: false }); }
-    else { const j = i - rowCap; sleepers.push({ x: L.bedX + 40 + ((j * 97) % Math.max(40, L.bedW - 80)), y: L.land ? 300 - (j % 3) * 46 : 335 - (j % 2) * 52, r: 20, col: PASTEL[i % 6], fl: true, ph: rnd(0, TAU), tuck: false }); }
+    else { const j = i - rowCap; sleepers.push({ x: L.land ? L.bedX + 40 + ((j * 97) % Math.max(40, L.bedW - 80)) : L.bedX + 26 + (j % 5) * (L.bedW - 52) / 4, y: L.land ? 300 - (j % 3) * 46 : 338 - Math.floor(j / 5) * 50 + (j % 2) * 8, r: 20, col: PASTEL[i % 6], fl: true, ph: rnd(0, TAU), tuck: false }); }
   }
   floater(`なかまが ${tonight}ひき ふえたよ！`, LW / 2, L.land ? 170 : 225, '#fff', L.land ? 32 : 22, 3.2);
   GOALS.filter(g => prev < g.n && totalFriends >= g.n).forEach((g, i) => setTimeout(() => {
@@ -902,6 +902,20 @@ function drawBed() {
   c.fillStyle = '#fff3b0'; C(wx + ww * .7, wy + wh * .35, wh * .18); c.fill(); c.fillStyle = '#1d2050'; C(wx + ww * .76, wy + wh * .3, wh * .15); c.fill();
   for (let k = 0; k < 4; k++) { const tw = .5 + .5 * Math.sin(now / 350 + k * 1.7); c.fillStyle = `rgba(255,255,220,${.4 + tw * .6})`; star(wx + 14 + k * ww * .2, wy + 20 + (k % 2) * wh * .45, 3 + tw * 2); c.fill(); }
   c.fillStyle = '#ffb3d6'; c.fillRect(0, 560, LW, 140);
+  // タンス（ごほうびの かんむりを かざる）
+  if (hasGoal('bigbed')) {
+    if (L.land) {
+      const dx = Math.max(52, L.bedX - 72), dw = 84, dy = 452;
+      rrp(dx - dw / 2, dy, dw, 110, 10); paint('#d9a3c6', OUT, 2.5);
+      for (let i = 0; i < 3; i++) { rrp(dx - dw / 2 + 8, dy + 10 + i * 32, dw - 16, 26, 6); paint('#f3cfe3', OUT, 1.5); oval(dx, dy + 23 + i * 32, 5, 4, '#ffd23f', OUT, 1.2); }
+      oval(dx, dy - 4, 34, 8, '#fff0f7', OUT, 2);
+      cuteCrown(dx, dy - 8, 1.05); const tw = (Math.sin(now / 260) + 1) / 2; c.fillStyle = `rgba(255,240,140,${.4 + tw * .6})`; star(dx + 30, dy - 40, 4 + tw * 3); c.fill();
+    } else {
+      const dx = LW / 2 - 6, dy = 150;
+      rrp(dx - 44, dy, 88, 10, 4); paint('#d9a3c6', OUT, 2);
+      oval(dx, dy - 3, 26, 6, '#fff0f7', OUT, 1.5); cuteCrown(dx, dy - 6, .8);
+    }
+  }
   // ベッド
   const bx = L.bedX, bw = L.bedW, top = L.bedTop;
   if (hasGoal('canopy')) { const ct = top - 250; c.fillStyle = '#b87aa3'; c.fillRect(bx - 12, ct, 10, 270); c.fillRect(bx + bw + 2, ct, 10, 270);
@@ -911,7 +925,6 @@ function drawBed() {
   c.fillStyle = '#b87aa3'; rrp(bx - 10, top - 130, bw + 20, 150, 40); c.fill();
   c.fillStyle = '#efb9d6'; rrp(bx, top - 120, bw, 120, 34); c.fill();
   c.fillStyle = '#ff8fc4'; heart(LW / 2, top - 76, 22); c.fill();
-  if (hasGoal('bigbed')) cuteCrown(LW / 2, top - 100, 1.1);
   c.fillStyle = '#ffffff'; for (let x = bx + 20; x < bx + bw - 60; x += 110) { rrp(x, top - 40, Math.min(100, bx + bw - 20 - x), 40, 18); c.fill(); }
   // ねている みんな（あたま）
   const zz = dark > .5;
@@ -929,13 +942,18 @@ function drawBed() {
   if (!L.land) { c.fillStyle = '#b87aa3'; c.fillRect(lp.x - 44, lp.y + 34, 88, 10); }
   else { c.fillStyle = '#b87aa3'; rrp(lp.x - 40, lp.y + 34, 80, 120, 10); c.fill(); c.fillStyle = '#efb9d6'; rrp(lp.x - 34, lp.y + 50, 68, 40, 6); c.fill(); }
   c.fillStyle = '#ffd23f'; c.fillRect(lp.x - 4, lp.y, 8, 36); c.fillStyle = '#ffd23f'; E(lp.x, lp.y + 34, 20, 6); c.fill();
-  c.fillStyle = lightsOff ? '#9a88c0' : '#fff3a8'; c.beginPath(); c.moveTo(lp.x - 20, lp.y); c.lineTo(lp.x + 20, lp.y); c.lineTo(lp.x + 34, lp.y - 40); c.lineTo(lp.x - 34, lp.y - 40); c.closePath(); c.fill();
+  const allIn = !sleepers.some(s => !s.tuck), blink = .5 + .5 * Math.sin(now / (allIn ? 330 : 520));
+  c.fillStyle = lightsOff ? '#9a88c0' : `rgb(255,${Math.round(236 + 19 * blink)},${Math.round(150 + 90 * blink)})`; c.beginPath(); c.moveTo(lp.x - 20, lp.y); c.lineTo(lp.x + 20, lp.y); c.lineTo(lp.x + 34, lp.y - 40); c.lineTo(lp.x - 34, lp.y - 40); c.closePath(); c.fill();
   // くらく
   if (dark > 0) {
     c.fillStyle = `rgba(20,16,60,${dark * .62})`; c.fillRect(0, 0, LW, LH);
     const gg = c.createRadialGradient(wx + ww / 2, wy + wh / 2, 10, wx + ww / 2, wy + wh / 2, 200); gg.addColorStop(0, `rgba(255,240,180,${dark * .25})`); gg.addColorStop(1, 'rgba(255,240,180,0)'); c.fillStyle = gg; C(wx + ww / 2, wy + wh / 2, 200); c.fill();
   } else {
-    const gg = c.createRadialGradient(lp.x, lp.y - 20, 10, lp.x, lp.y - 20, 160); gg.addColorStop(0, 'rgba(255,240,150,.5)'); gg.addColorStop(1, 'rgba(255,240,150,0)'); c.fillStyle = gg; C(lp.x, lp.y - 20, 160); c.fill();
+    const gr = 110 + 70 * blink, ga = (allIn ? .45 : .28) + .4 * blink;
+    const gg = c.createRadialGradient(lp.x, lp.y - 20, 8, lp.x, lp.y - 20, gr); gg.addColorStop(0, `rgba(255,240,150,${ga})`); gg.addColorStop(1, 'rgba(255,240,150,0)'); c.fillStyle = gg; C(lp.x, lp.y - 20, gr); c.fill();
+    // ひかりの わ（ぜんいん おふとんに はいったら ひろがる）
+    if (allIn) for (let i = 0; i < 2; i++) { const t = ((now / 1400) + i * .5) % 1; c.strokeStyle = `rgba(255,220,90,${(1 - t) * .9})`; c.lineWidth = 4; C(lp.x, lp.y - 20, 40 + t * 70); c.stroke(); }
+    txt('でんき', lp.x, lp.y + (L.land ? 72 : -56), L.land ? 18 : 14, '#fff', '#c58a2a');
   }
   btns.push({ x: lp.x - 60, y: lp.y - 70, w: 120, h: 130, fn: toggleLamp });
   const un = sleepers.filter(s => !s.tuck).length;
