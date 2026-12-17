@@ -81,6 +81,7 @@
   .g20 { --c: #9fdc6e; --d: #4f9e35; --bg: #fbfbf7; }
   .g21 { --c: #b48cff; --d: #7a4fd6; --bg: #f3ecff; }
   .g22 { --c: #ff6b5b; --d: #d63a2a; --bg: #e9f6ff; }
+  .g23 { --c: #ff9cc8; --d: #e8609e; --bg: #fff3e6; }
 </style>
 </head>
 <body>
@@ -263,6 +264,14 @@
         <div class="name">カチッと ブロック</div>
         <div class="desc">ポッチの ついた ブロックを つみあげて なんでも つくろう！ くるっと まわして みられるよ</div>
         <div class="stars">★☆☆</div>
+      </div>
+    </a>
+    <a class="game g23" href="cake-side/index.html">
+      <canvas class="thumb" id="th23"></canvas>
+      <div class="body">
+        <div class="name">ケーキこうじょう</div>
+        <div class="desc">ゆびで コンベアを なぞって ざいりょうを はこぼう！ すべりだい トランポリン はなびも あるよ</div>
+        <div class="stars">★★☆</div>
       </div>
     </a>
   </div>
@@ -1162,6 +1171,38 @@
     for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) if (!occ.has(`${x},${y}`)) list.push([x, y, -1, '#5cc26a', true]);
     list.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[2] - b[2]);
     for (const e of list) { if (e[4]) stud(e[0] + .5, e[1] + .5, 0, '#5cc26a', .14); else cell(e[0], e[1], e[2], e[3]); }
+  }
+  // 23. ケーキこうじょう
+  {
+    const c = setup('th23'), T = Math.PI * 2;
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe9d1'); g.addColorStop(1, '#ffd9b8'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(200,140,90,.15)'; c.lineWidth = 1; for (let x = 0; x < W; x += 34) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    const emo = (e, x, y, s) => { c.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, x, y); };
+    const belt = (x1, x2, y) => { c.fillStyle = '#5a5f6e'; rr(c, x1, y, x2 - x1, 9, 4.5); c.fill(); c.fillStyle = '#c2c7d4'; for (let x = x1 + 8; x < x2 - 4; x += 16) { c.beginPath(); c.arc(x, y + 4.5, 2.5, 0, T); c.fill(); } };
+    const shelf = (x, y, w) => { c.fillStyle = '#b07a4a'; c.fillRect(x, y, w, 5); };
+    c.save(); c.translate(0, 24);
+    // うし と すべりだい
+    c.fillStyle = '#9fd36a'; rr(c, 24, 82, 52, 8, 4); c.fill(); emo('🐄', 50, 68, 34);
+    c.strokeStyle = '#ff8fc4'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(78, 76); c.lineTo(150, 140); c.stroke(); c.strokeStyle = '#ffd1e6'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(78, 73); c.lineTo(150, 137); c.stroke();
+    emo('🥛', 112, 96, 18);
+    // こむぎこ と ベル
+    c.fillStyle = '#f6efe0'; c.strokeStyle = '#b89a6a'; c.lineWidth = 1.5; rr(c, 196, 56, 24, 26, 5); c.fill(); c.stroke(); c.fillStyle = '#c98a4a'; c.fillRect(197, 60, 22, 3);
+    shelf(190, 84, 36); belt(228, 262, 78);
+    c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(272, 100); c.quadraticCurveTo(268, 116, 260, 120); c.lineTo(284, 120); c.quadraticCurveTo(276, 116, 272, 100); c.fill();
+    c.fillStyle = '#ff6b6b'; c.beginPath(); c.moveTo(272, 128); c.quadraticCurveTo(268, 144, 260, 148); c.lineTo(284, 148); c.quadraticCurveTo(276, 144, 272, 128); c.fill();
+    // トランポリン
+    c.strokeStyle = '#2f7ff0'; c.lineWidth = 5; c.beginPath(); c.moveTo(256, 176); c.quadraticCurveTo(272, 184, 290, 172); c.stroke();
+    c.strokeStyle = '#555'; c.lineWidth = 2; c.beginPath(); c.moveTo(258, 177); c.lineTo(255, 190); c.moveTo(288, 173); c.lineTo(292, 186); c.stroke();
+    c.strokeStyle = 'rgba(47,127,240,.5)'; c.setLineDash([4, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(274, 168); c.quadraticCurveTo(300, 120, 326, 160); c.stroke(); c.setLineDash([]);
+    // コンベア → オーブン → おきゃくさん
+    belt(120, 196, 160);
+    c.fillStyle = '#ff9a5c'; rr(c, 158, 176, 46, 40, 8); c.fill(); c.fillStyle = '#ffcf4a'; rr(c, 166, 186, 30, 20, 4); c.fill(); shelf(156, 216, 50);
+    belt(206, 300, 210); emo('🍞', 236, 200, 18); emo('🍰', 276, 200, 18);
+    // はなび
+    const cols = ['#ff5d8f', '#ffd23f', '#7fd4ff', '#9fe07a'];
+    for (let i = 0; i < 16; i++) { const a = i / 16 * T; c.fillStyle = cols[i % 4]; c.beginPath(); c.arc(330 + Math.cos(a) * 26, 108 + Math.sin(a) * 26, 3, 0, T); c.fill(); }
+    emo('🐻', 340, 196, 38); shelf(314, 218, 52);
+    c.restore();
   }
 })();
 </script>
