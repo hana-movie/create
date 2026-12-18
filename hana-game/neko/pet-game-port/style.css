@@ -1,0 +1,59 @@
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:#ffe9f1;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;color:#5a3a4a;display:flex;justify-content:center}
+#app{width:100%;max-width:1280px;height:100%;display:flex;flex-direction:row;padding:10px;gap:12px}
+.bar{width:100%;height:10px;background:#f3dfe7;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff8fb3;border-radius:6px;transition:width .5s}
+.bar i.low{background:#ffa733}
+#room{touch-action:none;flex:1;min-height:0;min-width:0;position:relative;border-radius:28px;overflow:hidden;background:#ffe3bf center bottom/cover no-repeat;border:4px solid #fff}
+.obj{position:absolute;width:26%;transform:translate(-50%,-50%);text-align:center;cursor:pointer;z-index:2}
+.obj .pic{font-size:min(16vh,110px);line-height:1;position:relative;display:inline-block}
+#o_toilet .pic img{width:min(26vh,230px)}#o_bed .pic img{width:min(30vh,270px)}
+#o_toilet .bar{width:min(20vh,170px)}#o_bed .bar{width:min(22vh,190px)}
+.front{position:absolute;display:none;z-index:4;pointer-events:none;height:auto;max-width:none}
+.obj .pic img{width:min(18vh,150px);max-width:none;height:auto;display:block}
+
+.obj .bd{position:absolute;right:-10px;top:-6px;font-size:.6em}
+.obj .wn{position:absolute;left:-14px;top:-10px;font-size:.55em;animation:pulse .6s infinite alternate}
+.obj .bar{width:min(13vh,115px);margin:4px auto 0;height:12px}
+.obj:active .pic{transform:scale(.9)}
+@keyframes pulse{to{transform:scale(1.35)}}
+#pet{touch-action:none;position:absolute;width:min(24vw,34vh);max-width:240px;transform:translate(-50%,-50%) scale(var(--sc,1));transition:left .5s linear,top .5s linear,transform .6s;z-index:3;cursor:pointer}
+#pet .in svg,#pet .in img{width:100%;height:auto;display:block}
+#pet .in{display:flex;justify-content:center;align-items:flex-end;height:min(32vh,230px)}#pet .in img{aspect-ratio:auto var(--r);width:auto;height:calc(min(32vh,230px)*var(--k,1));max-width:none;display:block;transform-origin:50% 100%}.s-sleep{}#pet .in.flip{transform:scaleX(-1)}
+.bob{transform-origin:50% 100%}.bob.play{animation:pw .4s infinite alternate ease-in-out}@keyframes pw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}.bob.walk{animation:wk .3s infinite alternate ease-in-out}.bob.idle,.bob.sleep{animation:br 3.5s infinite ease-in-out}
+#shadow{position:absolute;left:50%;bottom:-3%;width:70%;height:9%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(80,40,10,.28),transparent 70%);pointer-events:none}
+#toy{position:absolute;width:clamp(60px,10vh,92px);transform:translate(var(--gx,-80%),var(--gy,-86%));transform-origin:var(--ox,80%) var(--oy,86%);z-index:6;touch-action:none;cursor:grab;transition:left .3s,top .3s;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+#toy svg,#toy img{width:100%;height:auto;display:block;pointer-events:none}
+#toy.drag{transition:none;cursor:grabbing}
+#toy.rest{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{transform:translate(var(--gx,-80%),var(--gy,-86%)) rotate(-6deg)}to{transform:translate(var(--gx,-80%),var(--gy,-86%)) rotate(8deg)}}
+#tower{position:absolute;right:6%;bottom:25%;height:44%;width:auto;z-index:1;cursor:pointer}
+.bob.jump{animation:jarc .5s infinite ease-out}@keyframes jarc{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-30%) scale(.96,1.05)}}
+#pet.jumping{transition:none!important}
+.bob.purr{animation:vib .09s infinite alternate}@keyframes vib{to{transform:translateX(1.5px) scale(1.01)}}
+.bob.eat{animation:nod .45s infinite alternate ease-in-out}@keyframes nod{to{transform:translateY(1.5%) rotate(1deg)}}
+.bob.squat{transform:scaleY(.93)}
+.bob.sway{animation:sw 2.4s infinite ease-in-out}@keyframes sw{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.bob>*{transform-origin:50% 100%}
+.f-hop>*{animation:fhop .7s ease-in-out 2}.f-tilt>*{animation:ftilt 1.6s ease-in-out}.f-shake>*{animation:fshake .7s ease-in-out}
+.f-stretch>*{animation:fstretch 4s ease-in-out}.f-look>*{animation:flook 2.4s ease-in-out}.f-wig>*{animation:fwig 1s ease-in-out}
+@keyframes fhop{30%{transform:translateY(-18%) scale(.97,1.05)}55%{transform:scale(1.06,.93)}75%{transform:translateY(-6%)}}
+@keyframes ftilt{25%,75%{transform:rotate(-7deg) translateX(-2%)}}
+@keyframes fshake{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes fstretch{35%,70%{transform:scale(1.12,.86)}}
+@keyframes flook{25%{transform:rotate(-5deg) translateX(-2%)}75%{transform:rotate(5deg) translateX(2%)}}
+@keyframes fwig{15%{transform:rotate(-4deg) scaleX(1.04)}30%{transform:rotate(4deg) scaleX(.97)}45%{transform:rotate(-4deg) scaleX(1.04)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+@keyframes wk{to{transform:translateY(-8px) rotate(3deg)}}@keyframes br{50%{transform:scale(1.03,.97)}}
+.ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.poop{position:absolute;font-size:clamp(34px,7vh,56px);transform:translate(-50%,-50%);cursor:pointer;z-index:2;animation:pulse .9s infinite alternate}
+#room.night::before{content:"";position:absolute;inset:0;background:rgba(40,40,110,.38);z-index:1;pointer-events:none}
+@keyframes b{to{transform:translateY(-14px)}}
+#bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;border-radius:18px;padding:6px 14px;font-size:clamp(17px,3.2vh,24px);font-weight:bold;white-space:nowrap;box-shadow:0 3px 0 #f3c6d6;margin-bottom:2px}
+#bubble:empty{display:none}
+#dark{position:absolute;inset:0;background:rgba(20,20,70,.4);opacity:0;pointer-events:none;transition:opacity 1s;z-index:4}
+#dark.on{opacity:1}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+@media (orientation:portrait){#app{flex-direction:column}.obj .pic{font-size:clamp(40px,12vw,58px)}#pet{width:27%;max-width:130px}}
+.fl{position:absolute;font-size:34px;animation:up 1.3s forwards;transform:translate(-50%,-50%)}
+@keyframes up{to{margin-top:-90px;opacity:0}}

@@ -82,6 +82,7 @@
   .g21 { --c: #b48cff; --d: #7a4fd6; --bg: #f3ecff; }
   .g22 { --c: #ff6b5b; --d: #d63a2a; --bg: #e9f6ff; }
   .g23 { --c: #ff9cc8; --d: #e8609e; --bg: #fff3e6; }
+  .g24 { --c: #f7b267; --d: #d98a3a; --bg: #fff1e3; }
 </style>
 </head>
 <body>
@@ -272,6 +273,14 @@
         <div class="name">ケーキこうじょう</div>
         <div class="desc">ゆびで コンベアを なぞって ざいりょうを はこぼう！ すべりだい トランポリン はなびも あるよ</div>
         <div class="stars">★★☆</div>
+      </div>
+    </a>
+    <a class="game g24" href="neko/index.html">
+      <canvas class="thumb" id="th24"></canvas>
+      <div class="body">
+        <div class="name">こねこの おうち</div>
+        <div class="desc">こねこの ごはん・おみず・トイレ・ベッドを おせわ。なでなで したり ねこじゃらしで あそんだり</div>
+        <div class="stars">★☆☆</div>
       </div>
     </a>
   </div>
@@ -1203,6 +1212,20 @@
     for (let i = 0; i < 16; i++) { const a = i / 16 * T; c.fillStyle = cols[i % 4]; c.beginPath(); c.arc(330 + Math.cos(a) * 26, 108 + Math.sin(a) * 26, 3, 0, T); c.fill(); }
     emo('🐻', 340, 196, 38); shelf(314, 218, 52);
     c.restore();
+  }
+  // 24. こねこの おうち（ゲームの え を つかう）
+  {
+    const c = setup('th24');
+    const room = new Image(), cat = new Image(), food = new Image(), water = new Image();
+    const draw = () => {
+      c.fillStyle = '#ffe3bf'; c.fillRect(0, 0, W, H);
+      if (room.complete && room.naturalWidth) { const s = Math.max(W / room.naturalWidth, (H - 10) / room.naturalHeight), w = room.naturalWidth * s, h = room.naturalHeight * s; c.drawImage(room, (W - w) / 2, H - h - 10, w, h); }
+      if (food.complete && food.naturalWidth) c.drawImage(food, 40, 196, 90, 90 * food.naturalHeight / food.naturalWidth);
+      if (water.complete && water.naturalWidth) c.drawImage(water, 270, 196, 90, 90 * water.naturalHeight / water.naturalWidth);
+      if (cat.complete && cat.naturalWidth) { const h = 150, w = h * cat.naturalWidth / cat.naturalHeight; c.drawImage(cat, 200 - w / 2, 240 - h, w, h); }
+    };
+    [room, cat, food, water].forEach(i => i.onload = draw);
+    room.src = 'neko/assets/room.webp'; cat.src = 'neko/assets/cat_front.webp'; food.src = 'neko/assets/food_full.webp'; water.src = 'neko/assets/water_full.webp';
   }
 })();
 </script>
